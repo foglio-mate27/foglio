@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="it"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-HMJAFxnwtb45B7NExJyXEM+XGaxPYlV4yKraE2OA404=' 'sha256-jxKvGEVrqJRAzXBsZPB8g/XxRVYrtatM/Mns7CyjyHI=' 'sha256-2mRC9SQV94G9w/pziPYFJIAMvW+/70pt4GE8+tqoH/s=' 'sha256-Ol6u1P1gpwVvE5ToFJGAYEwuc6PizDLBeTaXIlO6614='; style-src 'unsafe-inline'; img-src 'self' blob: data:; font-src data:; connect-src 'self' blob:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icona-180.png"><link rel="icon" href="icona-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Foglio"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><script>if(top!==self){document.documentElement.remove();throw 0}</script><meta charset="utf-8">
+<html lang="it"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-HMJAFxnwtb45B7NExJyXEM+XGaxPYlV4yKraE2OA404=' 'sha256-jxKvGEVrqJRAzXBsZPB8g/XxRVYrtatM/Mns7CyjyHI=' 'sha256-0WtHlUzWj+mPEiaWxwkPe73B9oPKNIQEDGNI4+Hf6vU=' 'sha256-B0jPnKBGzrCK+3hu7nPeFeGVDizoGR25KfMjJ4zs9h0='; style-src 'unsafe-inline'; img-src 'self' blob: data:; font-src data:; connect-src 'self' blob:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icona-180.png"><link rel="icon" href="icona-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Foglio"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1a1a1b"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><script>if(top!==self){document.documentElement.remove();throw 0}</script><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>Foglio matematico</title>
 <!-- MathLive 0.111.4, licenza MIT, incluso per funzionare senza rete -->
@@ -4336,8 +4336,8 @@ function insets(){
   const e=document.createElement('div');e.style.cssText='position:fixed;visibility:hidden;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)';document.body.append(e);
   const c=getComputedStyle(e),n=k=>parseFloat(c[k])||0;let t=n('paddingTop'),rr=n('paddingRight'),b=n('paddingBottom'),l=n('paddingLeft');e.remove();
   const land=innerWidth>innerHeight,A=Math.max(screen.width,screen.height),Z=Math.min(screen.width,screen.height);
-  if(touch&&innerHeight>=(land?Z:A)-4&&A<1000){t=Math.max(t,land?76:93);if(land){l=Math.max(l,47);rr=Math.max(rr,47)}b=Math.max(b,land?16:28)}
-  TOP=t;$('app').classList.toggle('basso',t<60);const S=document.documentElement.style;S.setProperty('--top',t+'px');S.setProperty('--sl',l+'px');S.setProperty('--sr',rr+'px');S.setProperty('--sb',b+'px')}
+  if(navigator.standalone!==true&&touch&&innerHeight>=(land?Z:A)-4&&A<1000&&0){t=Math.max(t,land?76:93);if(land){l=Math.max(l,47);rr=Math.max(rr,47)}b=Math.max(b,land?16:28)}
+  if(navigator.standalone===true&&t>20&&!land)t+=14;TOP=t;$('app').classList.toggle('basso',true);const S=document.documentElement.style;S.setProperty('--top',t+'px');S.setProperty('--sl',l+'px');S.setProperty('--sr',rr+'px');S.setProperty('--sb',b+'px')}
 /* nasconde tastiera e barra: resta solo il foglio */
 function viewAll(){
   close();unpick();setM(null);curs=false;tab=null;menu(false);cur?.blur();document.activeElement?.blur?.();
@@ -4352,13 +4352,13 @@ $('view').onclick=viewAll;
 
 /* tiene la barra attaccata sopra la tastiera */
 const vv=window.visualViewport;let H0=innerHeight,W0=innerWidth,blind=false,wt=0;
-const visible=()=>Math.min(vv?.height??innerHeight,innerHeight);
+const manca=()=>{const d=screen.height-innerHeight;return navigator.standalone===true&&innerWidth<innerHeight&&TOP>20&&d>20&&d<75&&!((vv?.height??innerHeight)<innerHeight-2)?d:0},visible=()=>Math.min(vv?.height??innerHeight,innerHeight)+manca();
 function fit(){
   insets();
   if(innerWidth!==W0){W0=innerWidth;H0=innerHeight}H0=Math.max(H0,innerHeight);
   const typing=fields().includes(document.activeElement), a=$('app');
   let h=visible();if(blind&&touch&&kbNow()==='ios'&&typing)h=H0-Math.round(screen.height*.39);
-  a.style.height=h+'px';a.style.transform=vv?.offsetTop?`translateY(${vv.offsetTop}px)`:'';if(buf!==null)chip();
+  document.documentElement.style.height=manca()?h+'px':'';a.style.height=h+'px';a.style.transform=vv?.offsetTop?`translateY(${vv.offsetTop}px)`:'';if(buf!==null)chip();
 }
 function watch(){if(!touch)return;clearTimeout(wt);wt=setTimeout(()=>{
   if(kbNow()!=='ios'||!fields().includes(document.activeElement))return;
@@ -5102,4 +5102,4 @@ applyKb();fill(Array.isArray(old)&&old.length?old:[['m','']]);
 if(!touch)setTimeout(()=>focus(fields().at(-1)),50);
 draw();immagini();nube.avvia();
 }
-</script><script>if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.storage?.persist?.().catch(()=>{})</script></body></html>
+</script><script>if('serviceWorker'in navigator){const q=navigator.serviceWorker;let u=false;for(const e of['pointerdown','keydown'])addEventListener(e,()=>u=true,{capture:true,once:true});if(q.controller)q.addEventListener('controllerchange',()=>{if(!u&&performance.now()<20000)location.reload()});q.register('sw.js',{updateViaCache:'none'}).catch(()=>{})}navigator.storage?.persist?.().catch(()=>{})</script></body></html>
