@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="it"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-HMJAFxnwtb45B7NExJyXEM+XGaxPYlV4yKraE2OA404=' 'sha256-jxKvGEVrqJRAzXBsZPB8g/XxRVYrtatM/Mns7CyjyHI=' 'sha256-0WtHlUzWj+mPEiaWxwkPe73B9oPKNIQEDGNI4+Hf6vU=' 'sha256-B0jPnKBGzrCK+3hu7nPeFeGVDizoGR25KfMjJ4zs9h0='; style-src 'unsafe-inline'; img-src 'self' blob: data:; font-src data:; connect-src 'self' blob:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icona-180.png"><link rel="icon" href="icona-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Foglio"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1a1a1b"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><script>if(top!==self){document.documentElement.remove();throw 0}</script><meta charset="utf-8">
+<html lang="it"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-HMJAFxnwtb45B7NExJyXEM+XGaxPYlV4yKraE2OA404=' 'sha256-jxKvGEVrqJRAzXBsZPB8g/XxRVYrtatM/Mns7CyjyHI=' 'sha256-22/7YoYVmUca3gSSql33e95SRYofBSMA4B1WMgaY6BE=' 'sha256-B0jPnKBGzrCK+3hu7nPeFeGVDizoGR25KfMjJ4zs9h0='; style-src 'unsafe-inline'; img-src 'self' blob: data:; font-src data:; connect-src 'self' blob:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icona-180.png"><link rel="icon" href="icona-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Foglio"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1a1a1b"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><script>if(top!==self){document.documentElement.remove();throw 0}</script><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>Foglio matematico</title>
 <!-- MathLive 0.111.4, licenza MIT, incluso per funzionare senza rete -->
@@ -35,7 +35,7 @@ header b-t:active{background:var(--key)}
 .fg input{flex:1;min-width:0;height:46px;box-sizing:border-box;border:2px solid var(--hot);border-radius:10px;background:var(--bg);color:var(--ink);font:17px system-ui;padding:0 10px;outline:none;user-select:text;-webkit-user-select:text}</style>
 <div id="ripr" hidden>Riprendo i tuoi fogli…</div><section id="fgl" hidden aria-label="Fogli"><div class="t"><h2>Fogli</h2><b-t role="button" id="fgn">+ Nuovo</b-t><b-t role="button" id="fgx" aria-label="Chiudi">✕</b-t></div><div id="fgu"></div>
 </section>
-<header hidden><b-t role="button" id="zn" hidden>Zoom normale</b-t><b-t role="button" id="fogliB">Fogli</b-t><b-t role="button" id="view">Vedi tutto il foglio</b-t><b-t role="button" id="pic">Immagine</b-t><b-t role="button" id="dis">Disegno</b-t><b-t role="button" id="copy">Copia LaTeX</b-t><b-t role="button" id="kb" hidden>Tastiera</b-t><b-t role="button" id="clear">Svuota foglio</b-t></header>
+<header hidden><b-t role="button" id="zn" hidden>Zoom normale</b-t><b-t role="button" id="fogliB">Fogli</b-t><b-t role="button" id="view">Vedi tutto il foglio</b-t><b-t role="button" id="pic">Immagine</b-t><b-t role="button" id="dis">Disegno</b-t><b-t role="button" id="copy">Copia LaTeX</b-t><b-t role="button" id="kb" hidden>Tastiera</b-t><b-t role="button" id="tema">Tema: automatico</b-t><b-t role="button" id="clear">Svuota foglio</b-t></header>
 <style>
 main{flex:1;overflow-y:auto;padding:calc(var(--top) + 8px) var(--sr) 150px var(--sl);-webkit-overflow-scrolling:touch}
 .line{padding:calc(2px*var(--z,1)) calc(6px*var(--z,1))}
@@ -47,7 +47,11 @@ textarea{display:block;width:100%;border:0;background:none;color:var(--ink);font
 #hint{max-width:900px;margin:6px auto;padding:0 9px;color:var(--dim);font-size:15px}
 #chip{position:fixed;z-index:5;pointer-events:none;background:var(--hot);color:var(--hotink);font:600 17px/1.5 ui-monospace,Menlo,monospace;padding:1px 7px;border-radius:6px}
 #ghost.cas{background:#ffb22466;outline:2px solid var(--hot);outline-offset:-1px;border-radius:4px}#ghost{position:fixed;left:0;top:0;width:3px;border-radius:2px;background:var(--hot);z-index:6;pointer-events:none}
-.line{position:relative;contain:layout style}.hl{position:absolute;background:#ffb2245c;pointer-events:none}.edge{position:absolute;width:2px;margin-left:-1px;background:var(--hot);pointer-events:none;z-index:2}.edge::after{content:"";position:absolute;left:-4px;width:10px;height:10px;border-radius:50%;background:var(--hot)}.edge.a::after{top:-9px}.edge.z::after{bottom:-9px}.line.own math-field{--selection-background-color:transparent;--caret-color:transparent}#lines.navi math-field{--caret-color:transparent}.line.own textarea{caret-color:transparent}.line.own textarea::selection{background:transparent}
+/* voci di elenco: il segno sta sulla linea di scrittura della formula */
+.line[data-li]{display:flex;align-items:baseline;--l:0;padding-left:calc((8px + 24px*var(--l))*var(--z,1))}.line[data-li$="2"]{--l:1}.line[data-li$="3"]{--l:2}.line[data-li]>math-field,.line[data-li]>textarea{flex:1;min-width:0;width:auto}
+.line[data-li]::before{content:"•";flex:none;width:calc(22px*var(--z,1));font-size:calc(22px*var(--z,1));line-height:1;color:var(--ink);text-align:left;order:-1}.line[data-li="b2"]::before{content:"◦"}.line[data-li="b3"]::before{content:"▪";font-size:calc(15px*var(--z,1))}
+.line[data-li^=c]::before,.line[data-li^=C]::before{content:"✓";box-sizing:border-box;width:calc(19px*var(--z,1));height:calc(19px*var(--z,1));margin-right:calc(10px*var(--z,1));font:700 calc(14px*var(--z,1))/calc(16px*var(--z,1)) -apple-system,system-ui,sans-serif;text-align:center;border:calc(1.6px*var(--z,1)) solid var(--dim);border-radius:calc(5px*var(--z,1));color:transparent;position:relative;top:calc(-1.5px*var(--z,1))}.line[data-li^=C]::before{background:var(--hot);border-color:var(--hot);color:var(--hotink)}.line[data-li^=C]>math-field{opacity:.45}
+#lines.navi math-field{--selection-background-color:transparent;--selection-color:var(--ink)}.line{position:relative;contain:layout style}.hl{position:absolute;background:#ffb2245c;pointer-events:none}.edge{position:absolute;width:2px;margin-left:-1px;background:var(--hot);pointer-events:none;z-index:2}.edge::after{content:"";position:absolute;left:-4px;width:10px;height:10px;border-radius:50%;background:var(--hot)}.edge.a::after{top:-9px}.edge.z::after{bottom:-9px}.line.own math-field{--selection-background-color:transparent;--caret-color:transparent}#lines.navi math-field{--caret-color:transparent}.line.own textarea{caret-color:transparent}.line.own textarea::selection{background:transparent}
 #keys{position:relative;overflow:hidden}
 #msg{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:8px;font-size:15px;z-index:9;max-width:92vw;width:max-content}
 #msg b-t{color:inherit;font-weight:700;text-decoration:underline;padding:6px 8px}
@@ -125,7 +129,7 @@ main.z{overflow-x:auto}main.pin{overflow:hidden!important}
 #bar .wide{font-size:13px;flex:1.5}
 #bar b-t.dn,.k.dn{background:light-dark(#aeb1ba,#86868c)}
 #slash.dn{background:#d08c0c}
-#strip,#bar,#keys{contain:layout style}#app #strip .par{flex-direction:row!important;gap:1px!important;min-width:36px!important;padding:0 5px!important;height:32px!important}.par i{font:400 21px/1 KaTeX_Main,serif;min-width:3px}.par u{width:9px;height:12px;border:1.3px solid currentColor;border-radius:2px;opacity:.55}#app #strip .par.on{background:var(--hot);color:var(--hotink)}#strip .rc{display:flex;flex:none;align-items:center;background:var(--key);border-radius:8px;height:32px}#strip .rc small{font-size:13px;color:var(--dim)}#app #strip .rc .cmd{min-width:31px!important;width:31px;padding:0!important;height:32px!important;font-size:19px;background:none;justify-content:center;box-shadow:none}#mat{position:absolute;z-index:3;top:4px;left:calc(var(--sl) + 6px);width:36px;height:32px;padding:0;border-radius:8px;background:var(--key);color:var(--hot)}#mat[hidden]{display:none}#dock.conmat #strip{margin-left:42px}.nas{display:flex;gap:5px;flex:none;width:max-content;will-change:transform}
+#strip,#bar,#keys{contain:layout style}#app #strip .par{flex-direction:row!important;gap:1px!important;min-width:36px!important;padding:0 5px!important;height:32px!important}.par i{font:400 21px/1 KaTeX_Main,serif;min-width:3px}.par u{width:9px;height:12px;border:1.3px solid currentColor;border-radius:2px;opacity:.55}#app #strip .par.on{background:var(--hot);color:var(--hotink)}#strip .rc{display:flex;flex:none;align-items:center;background:var(--key);border-radius:8px;height:32px}#strip .rc small{font-size:13px;color:var(--dim)}#app #strip .rc .cmd{min-width:31px!important;width:31px;padding:0!important;height:32px!important;font-size:19px;background:none;justify-content:center;box-shadow:none}#mat{position:absolute;z-index:3;top:4px;left:calc(var(--sl) + 6px);width:36px;height:32px;padding:0;border-radius:8px;background:var(--key);color:var(--hot)}#mat[hidden]{display:none}#dock.conmat #strip{margin-left:42px}.nas,.gr{display:flex;gap:5px;flex:none;width:max-content}.nas{will-change:transform}.gr{contain:layout style}#strip:has(>.nas){overflow:hidden}
 #keys{padding:2px 3px max(10px,calc(var(--sb) - 12px));touch-action:none}
 #keys>div{display:flex;justify-content:center;gap:6px;padding:5px 0}
 #keys .nums{padding:4px 0}#keys .nums .k{height:35px;font-size:20px}
@@ -3421,7 +3425,7 @@ const $=i=>document.getElementById(i),dock=$('dock'), P='\\placeholder{}';
 const env=(e,b)=>`\\begin{${e}}${b}\\end{${e}}`, two='? & ?\\\\ ? & ?', op=n=>n+'=\\operatorname{'+n+'}';
 const big=n=>[n], pair=(n,l,r)=>`${n}-pair=\\left${l} #\\right${r}`;
 const G={
-Base:['sqrt=\\sqrt{#}','frac=\\frac{#}{?}','power=^','index=_','plus=+','minus=-','eq==','cfrac=\\cfrac{#}{?}','dfrac=\\dfrac{#}{?}','tfrac=\\tfrac{#}{?}','fracslashed=\\genfrac{}{}{0.0401em}{}{#}{?}','binom=\\binom{#}{?}','dbinom=\\dbinom{#}{?}','text=\\text{ }','cdot','times','pm','mp','div','ast','star','circ','bullet','neq|ne','leq','geq','leqslant','geqslant','approx','equiv','nequiv=\\not\\equiv','sim','simeq','cong','propto','ll','gg','infty','ldots|dots|dotsc','cdots','vdots','ddots','iddots|adots=⋰','prime','therefore','because','quad','qquad','thinspace=\\,','overset=\\overset{?}{#}','underset=\\underset{?}{#}','overunderset=\\overset{?}{\\underset{?}{#}}','boxed=\\boxed{#}','cancel=\\cancel{#}','bcancel=\\bcancel{#}','xcancel=\\xcancel{#}'],
+Base:['sqrt=\\sqrt{#}','frac=\\frac{#}{?}','power=^','index=_','plus=+','minus=-','eq==','cfrac=\\cfrac{#}{?}','dfrac=\\dfrac{#}{?}','tfrac=\\tfrac{#}{?}','fracslashed=\\genfrac{}{}{0.0401em}{}{#}{?}','binom=\\binom{#}{?}','dbinom=\\dbinom{#}{?}','text=\\text{ }','itemize|elenco|item|lista=@b','checklist|spunta|todo=@c','textbf|grassetto={\\mathbf{#}}','textit|corsivo|emph={\\mathit{#}}','cdot','times','pm','mp','div','ast','star','circ','bullet','neq|ne','leq','geq','leqslant','geqslant','approx','equiv','nequiv=\\not\\equiv','sim','simeq','cong','propto','ll','gg','infty','ldots|dots|dotsc','cdots','vdots','ddots','iddots|adots=⋰','prime','therefore','because','quad','qquad','thinspace=\\,','overset=\\overset{?}{#}','underset=\\underset{?}{#}','overunderset=\\overset{?}{\\underset{?}{#}}','boxed=\\boxed{#}','cancel=\\cancel{#}','bcancel=\\bcancel{#}','xcancel=\\xcancel{#}'],
 Analisi:[...big('int'),...big('iint'),...big('iiint'),...big('oint'),...big('oiint'),...big('oiiint'),...big('sum'),...big('prod'),...big('coprod'),'partial','nabla','increment=\\Delta','lim=\\lim_{?}','limsup=\\operatorname*{lim\\,sup}_{?}','liminf=\\operatorname*{lim\\,inf}_{?}','sin','cos','tan','sec','cot','csc','arccos',op('arccot'),op('arccsc'),op('arcsec'),'arcsin','arctan','sinh','cosh','tanh',op('sech'),'coth',op('csch'),op('arccosh'),op('arccoth'),op('arccsch'),op('arcsech'),op('arcsinh'),op('arctanh'),'log','ln','exp','max','min','sup','inf','det','dim','ker','deg','arg','gcd','rightarrow|to','mapsto'],
 Parentesi:[pair('parenthesis','(',')'),pair('bracket','[',']'),pair('brace','\\{','\\}'),pair('brace-empty','\\{','.'),pair('vert','|','|'),pair('Vert','\\Vert','\\Vert'),pair('angle','\\langle','\\rangle'),pair('floor','\\lfloor','\\rfloor'),pair('ceil','\\lceil','\\rceil'),pair('empty-brace','.','\\}'),'left.=\\left.#\\right|','right.=\\left|#\\right.','lparen=(','rparen=)','lbrack','rbrack','lbrace','rbrace','langle','rangle','lfloor','rfloor','lceil','rceil','vert','Vert'],
 Matrici:['matrix|array='+env('matrix',two),'pmatrix='+env('pmatrix',two),'bmatrix='+env('bmatrix',two),'Bmatrix='+env('Bmatrix',two),'vmatrix='+env('vmatrix',two),'Vmatrix='+env('Vmatrix',two),'smallmatrix='+env('smallmatrix',two),'cases='+env('cases',two),'sqcases=\\left['+env('matrix',two)+'\\right.','drcases='+env('rcases',two),'aligned='+env('aligned','? & =?\\\\ ? & =?'),'gathered='+env('gathered','?\\\\ ?'),'wedge','otimes','oplus','perp','parallel'],
@@ -3433,8 +3437,13 @@ Altro:['angle','measuredangle','triangle','square','diamond','Re','Im','ell','hb
 'I miei':['colonna='+env('pmatrix','?\\\\ ?'),'cinetica=\\frac{1}{2}\\,\\dot{q}^{T}A\\,\\dot{q}','lagrange=\\frac{d}{dt}\\frac{\\partial L}{\\partial\\dot{q}}-\\frac{\\partial L}{\\partial q}=0','derivata=\\frac{d}{dt}','parziale=\\frac{\\partial ?}{\\partial ?}','trasposta=^{T}','inversa=^{-1}']
 };
 G.Altro[G.Altro.indexOf('top|bot⊤=\\top')]='top';
+/* SIMBOLI IN PIÙ: si trovano scrivendo \\ e il nome, o nelle schede di Ω. Nella striscia entrano solo quando li hai usati, così non allontanano i tuoi */
+const PIU={Relazioni:['lesssim','gtrsim','lll','ggg','nleq','ngeq','nless','ngtr','ncong','asymp','coloneqq','triangleq','eqdef','circeq','questeq','preceq','succeq','precsim','succsim','nparallel','nsim','leqq','geqq','lneq','gneq','lessgtr','gtrless','dashv','Vdash','nvdash','nvDash','bowtie','between','vartriangleleft','trianglelefteq','Bumpeq','Colonapprox','Colondash','Coloneq','Colonsim','Dashcolon','Doteq','Eqcolon','Vvdash','approxeq','backepsilon','backsim','backsimeq','bumpeq','colon','colondash','curlyeqprec','curlyeqsucc','dashcolon','dblcolon','doteqdot','eqcirc','eqcolon','eqsim','eqslantgtr','eqslantless','fallingdotseq','gnapprox','gneqq','gnsim','gtrapprox','gtrdot','gtreqless','gtreqqless','gvertneqq','imageof','lessapprox','lessdot','lesseqgtr','lesseqqgtr','lnapprox','lneqq','lnsim','lvertneqq','measeq','nVDash','nVdash','ngeqq','ngeqslant','nleqq','nleqslant','nprec','npreceq','nshortmid','nshortparallel','nsucc','nsucceq','ntriangleleft','ntrianglelefteq','ntriangleright','ntrianglerighteq','originalof','pitchfork','precapprox','preccurlyeq','precnapprox','precneqq','precnsim','risingdotseq','succapprox','succcurlyeq','succnapprox','succneqq','succnsim','trianglerighteq','vartriangleright','vcentcolon'],Operatori:['Cap','Cup','arcosh','arsinh','artanh','bigcirc','biginterleave','bigtriangledown','boxast','boxbar','boxbox','boxbslash','boxcircle','boxslash','ch','circledast','circledcirc','circleddash','cosec','cotg','ctg','cth','curlyvee','curlywedge','ddagger','degree','doublebarwedge','intclockwise','intctrclockwise','interleave','leftslice','leftthreetimes','ltimes','odot','ointctrclockwise','ominus','oslash','rightslice','rightthreetimes','rtimes','sh','sqcap','sqcup','sslash','talloblong','tg','th','triangleleft','triangleright','uplus','varointclockwise','argmax=\\operatorname*{arg\\,max}_{?}','argmin=\\operatorname*{arg\\,min}_{?}','sgn=\\operatorname{sgn}','tr=\\operatorname{tr}','rank|rg|rango=\\operatorname{rank}','hom=\\hom','lcm|mcm=\\operatorname{lcm}','Pr=\\Pr','mod=\\bmod','div-op|divergenza=\\operatorname{div}','rot|curl=\\operatorname{rot}','grad=\\operatorname{grad}'],Forme:['Finv','Game','Yup','backdoubleprime','backprime','beth','bigstar','blacklozenge','blacksquare','blacktriangle','blacktriangledown','blacktriangleleft','blacktriangleright','checkmark','circledR','circledS','clubsuit','complement','daleth','diagup','diamondsuit','differencedelta','euro','flat','frown','gimel','heartsuit','lightning','lozenge','maltese','mho','natural','parallelogram','pounds','sharp','smile','spadesuit','sphericalangle','triangledown','varkappa','wp','yen'],Frecce:['Lleftarrow','Longmapsfrom','Longmapsto','Lsh','MapsTo','Mapsfrom','Rrightarrow','Rsh','biconditional','circlearrowleft','circlearrowright','curvearrowleft','curvearrowright','dashleftarrow','dashrightarrow','downdownarrows','downharpoonleft','downharpoonright','leftarrowtail','leftarrowtriangle','leftleftarrows','leftrightarrowtriangle','leftrightsquigarrow','longmapsfrom','longmapsto','looparrowleft','looparrowright','mapsfrom','multimap','nLeftrightarrow','nleftarrow','nleftrightarrow','nrightarrow','nvrightarrow','nvrightarrowtail','nvtwoheadrightarrow','nvtwoheadrightarrowtail','restriction','rightarrowtail','rightarrowtriangle','rightrightarrows','rightsquigarrow','roundimplies','twoheadleftarrow','twoheadrightarrow','twoheadrightarrowtail','upharpoonleft','upharpoonright','upuparrows'],Insiemi:['nsubset','nsubseteq','nsubseteqq','nsupset','nsupseteq','nsupseteqq','sqsubset','sqsubseteq','sqsupset','sqsupseteq','subseteqq','subsetneqq','supseteqq','supsetneqq','varsubsetneq','varsubsetneqq','varsupsetneq','varsupsetneqq'],Parentesi:['Lbag','Rbag','lgroup','llbracket','llcorner','lmoustache','lrcorner','rgroup','rmoustache','rrbracket','ulcorner','urcorner','llbracket-pair=\\left\\llbracket #\\right\\rrbracket'],Accenti:['check=\\check{#}']},NUOVI=new Set();
+{const{'I miei':miei,Altro:al,...z}=G;for(const k in G)delete G[k];Object.assign(G,z);for(const k in PIU){(G[k]??=[]).push(...PIU[k]);for(const x of PIU[k])NUOVI.add(x.split('=')[0].split('|')[0])}G.Altro=al;G['I miei']=miei}
 const C=new Map(),NAMES=[],ALIAS={};
 for(const g in G)G[g]=G[g].map(s=>{const i=s.indexOf('='),h=(i<0?s:s.slice(0,i)).split('|'),n=h[0],t=i<0?'\\'+n:s.slice(i+1);if(!C.has(n)){C.set(n,t);NAMES.push(n);ALIAS[n]=h}return n});
+/* altri nomi degli stessi simboli */
+for(const[a,n]of Object.entries({'ge':'geq','gets':'leftarrow','lArr':'Leftarrow','larr':'leftarrow','lrArr':'Leftrightarrow','land':'wedge','lor':'vee','lnot':'neg','le':'leq','ne':'neq','owns':'ni','to':'rightarrow','impliedby':'Longleftarrow','dag':'dagger','ddag':'ddagger','centerdot':'cdot','cdotp':'cdot','gt':'greater','lt':'less','mathellipsis':'ldots','divides':'mid','lvert':'vert','rvert':'vert','mvert':'vert','lVert':'Vert','rVert':'Vert','mVert':'Vert','varpropto':'propto','thickapprox':'approx','thicksim':'sim','shortmid':'mid','shortparallel':'parallel','bigtriangleup':'triangle','vartriangle':'triangle','vDash':'models','Box':'square','nor':'veebar','Colon':'dblcolon','coloneq':'coloneqq','colonequals':'coloneqq','gggtr':'ggg','llless':'lll','Join':'bowtie','Diamond':'lozenge','leadsto':'rightsquigarrow','lhd':'vartriangleleft','rhd':'vartriangleright','unlhd':'trianglelefteq','unrhd':'trianglerighteq','smallfrown':'frown','smallsmile':'smile','laplace':'originalof','Laplace':'imageof'}))if(ALIAS[n]&&!C.has(a)&&!ALIAS[n].includes(a))ALIAS[n].push(a);
 const ORDER=new Map(NAMES.map((n,i)=>[n,i]));
 const START=['frac','sqrt','partial','int','dot','vartheta','pmatrix','sum','power','index'];
 window.__C=C;
@@ -3477,7 +3486,7 @@ function find(q){
 const {convertLatexToMarkup:M,MathfieldElement:MF}=MathLive;
 MF.fontsDirectory=null;MF.soundsDirectory=null;MF.plonkSound=null;
 const cache={};
-const special={power:'x^{\\square}',index:'x_{\\square}',trasposta:'A^{T}',inversa:'A^{-1}',thinspace:'\\vert\\,\\vert','left.':'\\left.x\\right|','right.':'\\left|x\\right.',text:'\\text{abc}',quad:'\\vert\\quad\\vert',qquad:'\\vert\\qquad\\vert','math-container':'\\boxed{f(x)}',mathbb:'\\mathbb{R}',mathcal:'\\mathcal{L}',mathbf:'\\mathbf{v}',mathrm:'\\mathrm{d}',mathfrak:'\\mathfrak{g}',mathsf:'\\mathsf{A}'};
+const special={itemize:'\\begin{matrix}\\bullet\\,-\\\\ \\bullet\\,-\\end{matrix}',checklist:'\\begin{matrix}\\blacksquare\\,-\\\\ \\square\\,-\\end{matrix}',power:'x^{\\square}',index:'x_{\\square}',trasposta:'A^{T}',inversa:'A^{-1}',thinspace:'\\vert\\,\\vert','left.':'\\left.x\\right|','right.':'\\left|x\\right.',text:'\\text{abc}',textbf:'\\mathbf{abc}',textit:'\\mathit{abc}',quad:'\\vert\\quad\\vert',qquad:'\\vert\\qquad\\vert','math-container':'\\boxed{f(x)}',mathbb:'\\mathbb{R}',mathcal:'\\mathcal{L}',mathbf:'\\mathbf{v}',mathrm:'\\mathrm{d}',mathfrak:'\\mathfrak{g}',mathsf:'\\mathsf{A}'};
 const letter={dot:'q',ddot:'q',dddot:'q',ddddot:'q',cancel:'x',bcancel:'x',xcancel:'x',overarc:'AB',underarc:'AB',utilde:'I','underline-double':'v',grave:'x',acute:'x',breve:'x',mathring:'x',overleftarrow:'AB','over-left-right-arrow':'AB',underrightarrow:'AB',underleftarrow:'AB',mathscr:'L',mathit:'A',vec:'v',hat:'n',bar:'x',tilde:'x',underline:'v',overline:'AB',widetilde:'AB',widehat:'AB',overrightarrow:'AB'};
 const pic=n=>cache[n]??=M(special[n]||C.get(n).replace(/\\#|#|\?/g,x=>x==='\\#'?x:letter[n]||'\\square'));
 const nodes={};
@@ -3506,7 +3515,11 @@ let TOP=0,Z=1,live=false;const GAP=.68;
 const area=()=>{if(lab)return $('dlf').getBoundingClientRect();const d=$('doc').getBoundingClientRect();return{left:d.left,right:d.right,top:d.top+TOP,bottom:d.bottom,height:d.height-TOP}};
 const isM=e=>e?.localName==='math-field';
 /* \\nicefrac in MathLive è una macro chiusa: il cursore non ci entra. Dentro il foglio è una vera frazione, riconoscibile dallo spessore; fuori si copia \\nicefrac */
-const OBL='\\genfrac{}{}{0.0401em}{}',IN=v=>v.replace(/\\(nicefrac|sfrac|xfrac)(?![a-zA-Z])/g,()=>OBL),OUT=v=>v.split(OBL).join('\\nicefrac').replace(/(?<![\^_}\]a-zA-Z])\{(\\math(?:cal|bb|scr|frak|rm|it|bf|sf)\{[^{}]*\})\}/g,'$1');
+/* grassetto e corsivo di testo: nel foglio parola per parola, copiando un \\textbf{…} intero */
+const TB=String.raw`(?:[^{}\\]|\\(?:grave|acute)\{(?:[a-zA-Z]|\\imath)\})+`,TBr=new RegExp(String.raw`\\math(bf|it)\{(${TB})\}((?:\\text\{ \}\\math\1\{${TB}\})*)`,'g'),piano=t=>t.replace(/\\(?:grave|acute)\{(?:[a-zA-Z]|\\imath)\}/g,x=>CCA[x]||x);
+const daTesto=v=>v.replace(TBr,(q,k,a,b)=>{const l=[a,...[...b.matchAll(/\\math(?:bf|it)\{((?:[^{}]|\{[^{}]*\})+)\}/g)].map(x=>x[1])].map(piano);return l.length>1||l[0].length>1?'\\text'+k+'{'+l.join(' ')+'}':q});
+const aTesto=v=>v.replace(/\\(?:text(bf|it)|(emph))\{([^{}$\\]*)\}/g,(q,k,e,t)=>t.trim()?t.trim().split(/\s+/).map(w=>'\\math'+(k||'it')+'{'+[...w].map(c=>ACC[c]||c).join('')+'}').join('\\text{ }'):'');
+const OBL='\\genfrac{}{}{0.0401em}{}',IN=v=>aTesto(v).replace(/\\(nicefrac|sfrac|xfrac)(?![a-zA-Z])/g,()=>OBL),OUT=v=>daTesto(v).split(OBL).join('\\nicefrac').replace(/(?<![\^_}\]a-zA-Z*])\{(\\math(?:cal|bb|scr|frak|rm|it|bf|sf)\{[^{}]*\})\}/g,'$1');
 const rows=()=>[...box.querySelectorAll('math-field,textarea')],fields=()=>lab?[lab.f].filter(Boolean):rows();
 const inEnv=()=>{try{return isM(cur)&&!!cur._mathfield.model.parentEnvironment}catch{return false}};
 const grow=t=>{t.style.height='auto';t.style.height=t.scrollHeight+'px'};
@@ -3527,15 +3540,15 @@ function svelta(m,f){const o=m.scrollIntoView;
 /* ridisegna la riga che perde il cursore e quella che lo prende */
 var fatto=false;function cursore(...l){for(const f of l.length?l:fields())if(f?._mathfield)f._mathfield.dirty=true}
 const pronta=f=>f?._mathfield?.subito?.();
-const store=()=>{if(lab)return labLive();if(cur&&(isM(cur)?cur.lastOffset:cur.value))$('hint').hidden=true;clearTimeout(st);stI||=Date.now();st=setTimeout(flush,Math.max(0,Math.min(500,3000-Date.now()+stI)));later2()};
-const flush=()=>{clearTimeout(st);stI=0;{const l=rows();if(l.length===1&&!l[0].value&&l[0].at&&!pics.length)put(l[0],null)}learn();const v=rowsOf(rows());salvaF(v);$('hint').hidden=v.some(x=>x[1])||pics.length>0;room()};
+const store=()=>{if(cur&&isM(cur))sciogli(cur);if(lab)return labLive();if(cur&&(isM(cur)?cur.lastOffset:cur.value))$('hint').hidden=true;clearTimeout(st);stI||=Date.now();st=setTimeout(flush,Math.max(0,Math.min(500,3000-Date.now()+stI)));later2()};
+const flush=()=>{clearTimeout(st);stI=0;{const l=rows();if(l.length===1&&!l[0].value&&l[0].at&&!l[0].at[2]&&!pics.length)put(l[0],null)}learn();const v=rowsOf(rows());salvaF(v);$('hint').hidden=v.some(x=>x[1])||pics.length>0;room()};
 function add(kind,val='',after=null,host=box){
   if(kind==='t'){kind='m';val=val?matOf(esc(val.replace(/\s*\n\s*/g,' '))):''}
   const d=document.createElement('div');d.className='line';let f;
   if(kind==='m'){
     f=new MF();f.value=IN(val).replace(/\\(left|right)\\\|/g,'\\$1\\Vert ');
     d.append(f);after?after.parentNode.after(d):host.append(d);
-    f.mathVirtualKeyboardPolicy='manual';f.popoverPolicy='off';f.environmentPopoverPolicy='off';f._mathfield&&(f._mathfield.options.onScrollIntoView=()=>{},svelta(f._mathfield,f));f.inlineShortcuts={};f.menuItems=[];f.smartFence=true;{const o=f.insert.bind(f);f.insert=(v,k)=>{f._mathfield.model.mode='math';return o(v,k)}}
+    f.mathVirtualKeyboardPolicy='manual';f.popoverPolicy='off';f.environmentPopoverPolicy='off';f._mathfield&&(f._mathfield.options.onScrollIntoView=()=>{},svelta(f._mathfield,f));f.inlineShortcuts={};f.onInsertStyle=()=>({});f.menuItems=[];f.smartFence=true;{const o=f.insert.bind(f);f.insert=(v,k)=>{f._mathfield.model.mode='math';return o(v,k)}}
     setTimeout(()=>sink(f));
     {let q=0;const go=()=>{q||=requestAnimationFrame(()=>{q=0;if(f.isConnected&&!tp?.on)fitW(f)})};new MutationObserver(go).observe(f.shadowRoot,{childList:true,subtree:true});new ResizeObserver(go).observe(d)}
     const r=f.shadowRoot;
@@ -3553,7 +3566,7 @@ function add(kind,val='',after=null,host=box){
   f.addEventListener('input',()=>{if(!isM(f))grow(f);else if(/\\(nice|s|x)frac/.test(f.value))f.value=IN(f.value);store();state()});
   f.addEventListener('focusin',()=>pick(f));
   f.addEventListener('selection-change',()=>{if(f===cur)state()});
-  if(kind==='m'&&/matrix/.test(val))sanaMat(f);
+  if(kind==='m'&&val.includes('{'))sciogli(f);if(kind==='m'&&/matrix/.test(val))sanaMat(f);
   return f;
 }
 /* se la formula è più larga dello schermo si rimpicciolisce, fino a leggersi ancora bene; oltre, scorre */
@@ -3561,12 +3574,12 @@ function fitW(f){
   const c=f.shadowRoot?.querySelector('[part=content]'),l=c?.querySelector('.ML__latex');if(!l||!c.clientWidth)return;
   if(live)return;const now=parseFloat(getComputedStyle(f).fontSize)/Z;let a=1e9,z=0;for(const e of l.querySelectorAll('[data-atom-id]')){const q=e.getBoundingClientRect();if(q.width){a=Math.min(a,q.left);z=Math.max(z,q.right)}}const fw=l.querySelector('.fw');if(fw){let L=1e9,R=-1e9,m=0;for(const e of[...fw.children].flatMap(e=>e.dataset.atomId||!e.classList.contains('ML__selected')?[e]:[...e.children])){if(/ML__text/.test(e.className)&&!/\bnb\b/.test(e.className)&&!e.textContent.trim()&&e.dataset.atomId){m=Math.max(m,R-L);L=1e9;R=-1e9;continue}for(const n of e.dataset.atomId?[e,...e.querySelectorAll('[data-atom-id]')]:e.querySelectorAll('[data-atom-id]')){const q=n.getBoundingClientRect();if(q.width){L=Math.min(L,q.left);R=Math.max(R,q.right)}}}a=0;z=Math.max(m,R-L,1)}const w=(z-a)/Z,set=v=>{const o=f.style.getPropertyValue('--f');if(o!==v)v?f.style.setProperty('--f',v):f.style.removeProperty('--f')};if(!(w>0))return set('');
   /* se la riga è rientrata, prima di rimpicciolire si recupera il rientro */
-  if(f.at?.[0]&&w>c.clientWidth/Z-10){put(f,[Math.max(0,Math.floor(f.at[0]-(w-c.clientWidth/Z+14))),f.at[1]]);return}
+  if(f.at?.[0]&&w>c.clientWidth/Z-10){put(f,[Math.max(0,Math.floor(f.at[0]-(w-c.clientWidth/Z+14))),f.at[1],f.at[2]]);return}
   const top=side.matches?22:25,want=Math.max(12,Math.min(top,Math.floor(2*now*(c.clientWidth/Z-10)/w)/2));
   if(Math.abs(want-now)>=.5&&!(want>now&&want<top&&want-now<1))set(want===top?'':String(want))}
 document.fonts?.addEventListener?.('loadingdone',()=>setTimeout(()=>fields().forEach(f=>isM(f)&&fitW(f)),30));
 const sink=f=>{const s=f.shadowRoot?.querySelector('[part=keyboard-sink]');if(s){s.setAttribute('inputmode',touch&&kbNow()==='app'?'none':'text');s.setAttribute('autocorrect','off');s.setAttribute('autocapitalize','none')}};
-function pick(f){if(cur!==f&&cur)cur.tx=false;if(!(typeof tp!=='undefined'&&tp?.on)&&typeof setM==='function'&&cur!==f)setM(null);if(cur!==f){graffe=0;resto=[];attesa=-1}wake();unpick();if(cur!==f){close();cur=f}document.querySelectorAll('.line').forEach(l=>l.classList.toggle('on',l===f.parentNode));state();watch()}
+function pick(f){if(cur!==f&&cur){cur.tx=false;if(!tp?.on&&cur.casa)sciogli(cur,true)}if(!(typeof tp!=='undefined'&&tp?.on)&&typeof setM==='function'&&cur!==f)setM(null);if(cur!==f){graffe=0;resto=[];attesa=-1}wake();unpick();if(cur!==f){close();cur=f}document.querySelectorAll('.line').forEach(l=>l.classList.toggle('on',l===f.parentNode));state();watch()}
 function focus(f){if(isM(f)){sink(f);const s=f.shadowRoot?.querySelector('[part=keyboard-sink]');s?s.focus({preventScroll:true}):f.focus()}else f.focus();pick(f);if(tp?.on)return;Z>1?show():f.parentNode.scrollIntoView({block:'nearest'})}
 /* entra in una riga dal lato giusto */
 function land(f,dir){focus(f);const end=/back|up/.test(dir);if(isM(f))f.position=end?f.lastOffset:0;else{const p=end?f.value.length:0;f.setSelectionRange(p,p)}}
@@ -3612,7 +3625,17 @@ const selText=()=>{const f=cur;if(!f||!f.isConnected)return'';if(msel)return par
 let matV=false;const kind=()=>sp?'':selText()||msel?'s':matV&&inEnv()?'e':'-';
 function matTasto(){const v=!matV&&nasFerma()&&buf===null&&!tab&&inEnv();if($('mat').hidden===v){$('mat').hidden=!v;dock.classList.toggle('conmat',v)}}
 const rowsOf=l=>l.map(f=>f.at?[isM(f)?'m':'t',f.value,f.at]:[isM(f)?'m':'t',f.value]);
-function put(f,at){f.at=at&&(at[0]||at[1])?at:undefined;const s=f.parentNode.style;s.marginLeft=f.at?`calc(${at[0]}px*var(--z,1))`:'';s.marginTop=f.at?`calc(${at[1]}px*var(--z,1))`:'';return f}
+/* ELENCHI. Il terzo dato della posizione dice se la riga è una voce: b pallino, c casella, C casella spuntata; il numero (1-3) è il rientro */
+const voce=f=>f?.at?.[2]||'',metti=(f,l)=>put(f,[f.at?.[0]||0,f.at?.[1]||0,l]);
+/* meno rientro; dal primo livello torna riga normale */
+function rientra(f){const l=voce(f),n=+l[1]-1;metti(f,n?l[0]+n:'');store();strip();show();return true}
+function elenco(k){const L=msel?msel.map(o=>o.f):[need()];if(lab)return;for(const f of L){const l=voce(f);metti(f,l&&l[0].toLowerCase()===k?l[0]+Math.min(3,+l[1]+1):k+(l[1]||1))}store();strip();show()}
+/* si spunta toccando la casella */
+{let q=null,ult=0;const riga=e=>{const l=e.target;if(!l?.classList?.contains('line')||!/^c/i.test(l.dataset.li||''))return null;const f=l.firstElementChild;return e.clientX<f.getBoundingClientRect().left+2?f:null};
+addEventListener('pointerdown',e=>{const f=!tp&&riga(e);q=f?{f,id:e.pointerId,x:e.clientX,y:e.clientY}:null},true);
+addEventListener('pointerup',e=>{const s=q;q=null;if(!s||s.id!==e.pointerId||Math.hypot(e.clientX-s.x,e.clientY-s.y)>12)return;toc=null;ult=performance.now();const l=voce(s.f);metti(s.f,(l[0]==='c'?'C':'c')+l[1]);tic();store()},true);
+for(const t of['click','touchend'])addEventListener(t,e=>{if(performance.now()-ult<500&&riga(e.changedTouches?{target:e.target,clientX:e.changedTouches[0].clientX}:e)){e.stopImmediatePropagation();if(e.cancelable)e.preventDefault()}},{capture:true,passive:false})}
+function put(f,at){f.at=at&&(at[0]||at[1]||at[2])?at:undefined;const s=f.parentNode.style,li=f.at?.[2]||'';if(li)f.parentNode.dataset.li=li;else delete f.parentNode.dataset.li;s.marginLeft=f.at?`calc(${at[0]}px*var(--z,1))`:'';s.marginTop=f.at?`calc(${at[1]}px*var(--z,1))`:'';return f}
 function allSel(){const f=need(),whole1=isM(f)?!f.selectionIsCollapsed&&Math.min(...f.selection.ranges[0])===0&&Math.max(...f.selection.ranges[0])===f.lastOffset:f.value&&f.selectionStart===0&&f.selectionEnd===f.value.length;
   if(whole1||!f.value)setM(fields().map(f=>({f,a:0,b:endOf(f)})));else{anc={f,p:0};if(isM(f))f.selection={ranges:[[0,f.lastOffset]]};else f.setSelectionRange(0,f.value.length);hd={f,p:endOf(f)};takeOwn(f)}strip()}
 function delRows(){ /* toglie i pezzi selezionati; le righe rimaste vuote spariscono */
@@ -3625,7 +3648,7 @@ function delRows(){ /* toglie i pezzi selezionati; le righe rimaste vuote sparis
 /* riconosce la selezione appena copiata: incollando subito, la copia va dopo e non al posto di sé stessa */
 let preso=null;const firma=()=>msel?msel.map(o=>[o.f,o.a,o.b,o.f.value]).flat():cur?[cur,...rng(cur),cur.value]:null;
 async function copySel(cut){preso=null;const v=selText();if(!v)return;const f=cur;
-  if(msel){const l=msel.map(o=>[isM(o.f)?'m':'t',partVal(o)]),n=l.length;clip=n===1?{k:l[0][0],v:l[0][1]}:{k:'L',v:l};save('fm-appunti',clip);if(cut)delRows();else preso=firma();curs=true;strip();try{await navigator.clipboard.writeText(v)}catch{}if(!cut)say('Copiato');return}
+  if(msel){const l=msel.map(o=>[isM(o.f)?'m':'t',partVal(o),...(voce(o.f)?[voce(o.f)]:[])]),n=l.length;clip=n===1?{k:l[0][0],v:l[0][1]}:{k:'L',v:l};save('fm-appunti',clip);if(cut)delRows();else preso=firma();curs=true;strip();try{await navigator.clipboard.writeText(v)}catch{}if(!cut)say('Copiato');return}
   clip={k:isM(f)?'m':'t',v};const pub=isM(f)?OUT(v):v;save('fm-appunti',clip);
   if(cut){if(isM(f))f.executeCommand('deleteBackward');else{f.setRangeText('');grow(f)}store()}
   else preso=firma(); /* la selezione resta */
@@ -3636,11 +3659,11 @@ function paste(){if(!clip)return;let f=need();const{k,v}=clip,q0=preso&&selText(
   if(msel){delRows();f=need()}
   if(k==='L'&&lab){for(const[a,b]of v)if(a==='m')f.insert(b,{format:'latex',selectionMode:'after'});store();strip();return}
   if(k==='L'){ /* il primo pezzo va nel punto del cursore, gli altri sotto; quello che seguiva il cursore finisce in fondo */
-    const l=v.map(x=>[...x]),kd=isM(f)?'m':'t';let tail='';
+    const l=v.map(x=>[...x]),kd=isM(f)?'m':'t';let tail='';if(!f.value&&l[0][2]&&!voce(f))metti(f,l[0][2]);
     if(l[0][0]===kd){const e=endOf(f),q=isM(f)?f.position:f.selectionEnd;
       if(q<e&&(!isM(f)||!f._mathfield.model.at(q).parent?.parent)){tail=isM(f)?f.getValue(q,e,'latex'):f.value.slice(q);f.value=isM(f)?(q?f.getValue(0,q,'latex'):''):f.value.slice(0,q)}
       if(isM(f)){if(!tail)f.position=q;else f.position=f.lastOffset;f.insert(l.shift()[1],{format:'latex',selectionMode:'after'})}else{f.value+=tail?l.shift()[1]:'';if(!tail){f.setRangeText(l.shift()[1],q,q,'end')}grow(f)}}
-    const o=f;for(const[a,b]of l)f=add(a,b,f);const p=endOf(f);
+    const o=f;for(const[a,b,li]of l){f=add(a,b,f);if(li)metti(f,li)}const p=endOf(f);
     if(tail){if((isM(f)?'m':'t')===kd){f.value+=tail;if(!isM(f))grow(f)}else f=add(kd,tail,f)}
     if(!o.value&&o!==f)o.parentNode.remove();
     focus(f);if(isM(f))f.position=Math.min(p,f.lastOffset);else f.setSelectionRange(p,p);curs=true;store();strip();show();return}
@@ -3652,11 +3675,15 @@ let shown='',shownItems=null,shownN=0;
 /* la lista si allunga mentre scorri: si arriva a tutti i comandi */
 /* la striscia fissa sta su un nastro suo, preparato a riposo e mai smontato: mentre scorre non c'è più niente da costruire né da misurare */
 const NAS=document.createElement('div');NAS.className='nas';let nasN=0;
+/* la lista dei comandi dopo \\ e quella accanto ai tasti della matrice stanno su un nastro uguale */
+const LIS=document.createElement('div');LIS.className='nas';
 const nasFerma=()=>dock.dataset.s==='fermo';
-function nasPiu(k){const e=Math.min(FERMI.length,nasN+k),nu=[];for(;nasN<e;nasN++){const b=btn(FERMI[nasN]);NAS.append(b);nu.push(b)}if(nu.length)taglia(nu)}
-function nasRiposo(){if(nasN>=FERMI.length)return;if(nasFerma()&&!tp&&!stopStrip.mosso()&&performance.now()-ultT>700)nasPiu(5);idle(()=>setTimeout(nasRiposo,45))}
-function moreItems(k){if(!shownItems)return;const s=$('strip'),e=Math.min(shownItems.length,shownN+k),nu=[];for(;shownN<e;shownN++){const b=cmdNode(shownItems[shownN],buf!==null&&shownN===sel);s.append(b);nu.push(b)}
-  taglia(nu)}
+/* a gruppi: un gruppo nuovo non fa ricalcolare quelli già pronti */
+const gruppo=(T,nu)=>{const g=document.createElement('div');g.className='gr';g.append(...nu);T.append(g);taglia(nu);stopStrip.misura()};
+function nasPiu(k){const e=Math.min(FERMI.length,nasN+k),nu=[];for(;nasN<e;nasN++)nu.push(btn(FERMI[nasN]));if(nu.length)gruppo(NAS,nu)}
+function nasRiposo(){if(nasN>=FERMI.length)return;if(nasFerma()&&!tp&&!stopStrip.mosso()&&performance.now()-ultT>500)nasPiu(6);idle(()=>setTimeout(nasRiposo,30))}
+function moreItems(k){if(!shownItems)return;const s=$('strip'),e=Math.min(shownItems.length,shownN+k),nu=[];for(;shownN<e;shownN++)nu.push(cmdNode(shownItems[shownN],buf!==null&&shownN===sel));
+  if(!nu.length)return;if(LIS.parentNode===s)gruppo(LIS,nu);else{s.append(...nu);taglia(nu)}}
 function taglia(nu){
   /* nella striscia bassa ogni simbolo si ingrandisce o si stringe fino a riempire il tasto */
   if(dock.dataset.s==='sym'){for(const b of nu){const m=b.querySelector('.m');if(m){m.style.cssText='';m.style.zoom=b._k||''}}return}
@@ -3665,39 +3692,54 @@ function taglia(nu){
   da.forEach((b,i)=>{const[h,w]=mis[i];b._z=h>0?Math.max(.5,Math.min(1.12,27/h,58/w)):.8;b._w=Math.min(72,Math.ceil(w*b._z))});
   /* transform e non zoom: con zoom Safari sposta in alto frazioni e matrici */
   for(const b of nu)if(b._z)b.querySelector('.m').style.cssText=`zoom:1;width:${b._w}px;transform:scale(${b._z})`}
-$('strip').addEventListener('scroll',()=>{const s=$('strip');if(nasFerma()){if(nasN<FERMI.length&&s.scrollWidth-s.scrollLeft-s.clientWidth<500)nasPiu(8);return}if(shownItems&&shownN<shownItems.length&&(s.scrollWidth-s.scrollLeft-s.clientWidth<500&&s.scrollHeight-s.scrollTop-s.clientHeight<200))moreItems(14)});
-/* scorrimento col dito fatto qui: quello di Safari si incanta quando la barra viene ridisegnata mentre si muove */
+$('strip').addEventListener('scroll',()=>{const s=$('strip');if(s.firstElementChild?.className==='nas'){if(s.scrollLeft)s.scrollLeft=0;return}if(shownItems&&shownN<shownItems.length&&s.scrollHeight-s.scrollTop-s.clientHeight<200)moreItems(14)});
+/* SCORRIMENTO COL DITO. Il nastro non "scorre": si sposta tutto insieme (transform), una volta per fotogramma, come il cursore. Muovendolo non c'è niente da misurare né da impaginare.
+   La griglia dei simboli e le schede restano a scorrimento normale */
 function swipe(el){
-  let d=null,raf=0,block=false,fermata=-1e9;const fine=()=>{if(raf)fermata=performance.now();cancelAnimationFrame(raf);raf=0;const n=el.firstElementChild;if(n===NAS)n.style.transform=''},stop=fine;
-  /* mezzo punto in meno si vede: la parte dopo la virgola la fa il nastro, così anche quando rallenta scorre liscia */
-  const metti=(x,y)=>{const i=Math.floor(x);el.scrollLeft=i;el.scrollTop=y;if(el.firstElementChild===NAS)NAS.style.transform=`translate3d(${i-x}px,0,0)`};
-  const resta=()=>el.firstElementChild===NAS?nasN<FERMI.length:shownItems&&shownN<shownItems.length;
-  const go=(x,y)=>{const a=el.scrollLeft,b=el.scrollTop;el.scrollLeft=d.sx+x;el.scrollTop=d.sy+y;return a!==el.scrollLeft||b!==el.scrollTop};
-  el.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;block=!!raf||performance.now()-fermata<160;stop();d={id:e.pointerId,x:e.clientX,y:e.clientY,sx:el.scrollLeft,sy:el.scrollTop,on:false,h:[]}});
+  let d=null,raf=0,block=false,fermata=-1e9,X=0,Y=0,mx=0,tela=0;
+  const nas=()=>{const n=el.firstElementChild;return n&&n.className==='nas'?n:null},lim=(v,m)=>Math.max(0,Math.min(m,v));
+  const misura=()=>{const n=nas();mx=n?Math.max(0,n.offsetWidth+12-el.clientWidth):0};
+  const disegna=()=>{tela=0;const n=nas();if(n)n.style.transform=`translate3d(${-X}px,0,0)`;else{el.scrollLeft=X;el.scrollTop=Y}},chiedi=()=>{tela||=requestAnimationFrame(disegna)};
+  /* arrivando in fondo alla parte già pronta se ne prepara un altro po' */
+  const resta=()=>{const n=nas();return n===NAS?nasN<FERMI.length:n===LIS?!!shownItems&&shownN<shownItems.length:false},piu=()=>{if(mx-X<420&&resta())nas()===NAS?nasPiu(4):moreItems(4)};
+  const fine=()=>{if(raf)fermata=performance.now();cancelAnimationFrame(raf);raf=0},stop=fine;
+  const qui=()=>{if(nas())misura();else{X=el.scrollLeft;Y=el.scrollTop}};
+  el.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;if(d&&e.pointerId!==d.id){block=true;return}block=!!raf||performance.now()-fermata<160;stop();qui();d={id:e.pointerId,x:e.clientX,y:e.clientY,sx:X,sy:Y,on:false,h:[]}});
   const mv=e=>{if(!d||e.pointerId!==d.id)return;const x=d.x-e.clientX,y=d.y-e.clientY;
     if(!d.on){if(Math.hypot(x,y)<7)return;d.on=true;block=true;d.x=e.clientX;d.y=e.clientY;try{el.setPointerCapture(d.id)}catch{}return}
-    go(x,y);d.h.push({t:performance.now(),x:e.clientX,y:e.clientY});if(d.h.length>12)d.h.shift()};
-  const up=e=>{if(!d||e.pointerId!==d.id)return;const q=d;d=null;setTimeout(()=>{if(!d)block=false},60);if(!q.on)return;
+    if(nas()){const v=d.sx+x;X=lim(v,mx);if(X!==v)d.sx=X-x;piu()}else{X=Math.max(0,d.sx+x);Y=Math.max(0,d.sy+y)}
+    chiedi();d.h.push({t:performance.now(),x:e.clientX,y:e.clientY});if(d.h.length>12)d.h.shift()};
+  const up=e=>{if(!d||e.pointerId!==d.id)return;const q=d;d=null;if(!q.on)return;setTimeout(()=>{if(!d&&!raf)block=false},400);
     const now=performance.now(),h=q.h.filter(o=>now-o.t<110);if(h.length<2)return;const a=h[0],z=h.at(-1),dt=Math.max(8,z.t-a.t);
-    let vx=(a.x-z.x)/dt,vy=(a.y-z.y)/dt,px=el.scrollLeft,py=el.scrollTop,t=now;
-    const f=n=>{const k=Math.min(40,n-t);t=n;px+=vx*k;py+=vy*k;const w=Math.exp(-k/330);vx*=w;vy*=w;metti(px,py);
-      px=Math.max(0,Math.min(el.scrollWidth-el.clientWidth,px));py=Math.max(0,Math.min(el.scrollHeight-el.clientHeight,py));const speed=Math.hypot(vx,vy),still=(px===0||px>=el.scrollWidth-el.clientWidth-1)&&(py===0||py>=el.scrollHeight-el.clientHeight-1)&&!resta();if(speed>.03&&!still)raf=requestAnimationFrame(f);else fine()};
+    let vx=(a.x-z.x)/dt,vy=(a.y-z.y)/dt,t=now;if(!nas()){disegna();X=el.scrollLeft;Y=el.scrollTop}
+    const f=n=>{const k=Math.min(40,Math.max(0,n-t));t=n;X+=vx*k;Y+=vy*k;const w=Math.exp(-k/330);vx*=w;vy*=w;
+      if(nas()){piu();const v=X;X=lim(X,mx);if(X!==v&&!resta())vx=0}else{const a=X,b=Y;X=lim(X,el.scrollWidth-el.clientWidth);Y=lim(Y,el.scrollHeight-el.clientHeight);if(a!==X)vx=0;if(b!==Y)vy=0}
+      cancelAnimationFrame(tela);disegna();if(Math.hypot(vx,nas()?0:vy)>.03)raf=requestAnimationFrame(f);else fine()};
     raf=requestAnimationFrame(f)};
   addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up);
   /* se hai trascinato non è un tocco su un comando */
   el.addEventListener('click',e=>{if(block){block=false;e.stopImmediatePropagation();e.preventDefault()}},true);
   el.addEventListener('touchend',e=>{if(block&&e.cancelable)e.preventDefault()},{capture:true,passive:false}); /* e non vibra come se avesse scelto */
-  stop.mosso=()=>!!raf||!!d;return stop}
+  stop.mosso=()=>!!raf||!!d;stop.misura=()=>{if(nas())misura()};stop.inizio=()=>{fine();X=Y=0;disegna();misura()};
+  stop.mostra=e=>{if(!nas()||!e)return;misura();const a=e.getBoundingClientRect(),b=el.getBoundingClientRect();if(a.left<b.left+6)X+=a.left-b.left-6;else if(a.right>b.right-6)X+=a.right-b.right+6;X=lim(X,mx);disegna()};
+  return stop}
+/* UN COMANDO SI PRENDE SOLO COSÌ: il dito scende su quel tasto, non si sposta e si alza lì. Un clic arrivato in qualunque altro modo (il foglio toccato mentre la striscia scorre, due dita insieme) non conta */
+let scelta=null;
+addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'){scelta={mouse:true};return}const b=e.target.closest?.('#strip b-t');if(b)scelta={id:e.pointerId,b,x:e.clientX,y:e.clientY,t:0};else if(!dock.contains(e.target))scelta=null},true);
+addEventListener('pointermove',e=>{if(scelta?.id===e.pointerId&&Math.hypot(e.clientX-scelta.x,e.clientY-scelta.y)>9)scelta=null},true);
+addEventListener('pointercancel',e=>{if(scelta?.id===e.pointerId)scelta=null},true);
+addEventListener('pointerup',e=>{if(scelta?.id===e.pointerId)scelta.t=performance.now()},true);
+$('strip').addEventListener('click',e=>{if(!e.isTrusted||scelta?.mouse)return;const s=scelta;scelta=null;if(s?.t&&performance.now()-s.t<500&&s.b===e.target.closest('b-t'))return;e.stopImmediatePropagation();e.preventDefault()},true);
 const stopStrip=swipe($('strip'));swipe($('tabs'));
 /* i tuoi comandi più usati, in ordine fisso per tutta la sessione: ognuno resta dove l'hai lasciato e il pollice lo ritrova */
-const FERMI=(()=>{const T=Date.now(),v=n=>use[n].n*Math.pow(.5,(T-use[n].t)/864e5/21),u=Object.keys(use).filter(n=>C.has(n)&&!/^(newline|text)$/.test(n)).sort((a,b)=>v(b)-v(a)),a=[...new Set([...u,...START])];return[...a,...NAMES.filter(n=>!a.includes(n))]})();
+const FERMI=(()=>{const T=Date.now(),v=n=>use[n].n*Math.pow(.5,(T-use[n].t)/864e5/21),u=Object.keys(use).filter(n=>C.has(n)&&!/^(newline|text)$/.test(n)).sort((a,b)=>v(b)-v(a)),a=[...new Set([...u,...START])];return[...a,...NAMES.filter(n=>!a.includes(n)&&!NUOVI.has(n))]})();
 const PAR=[['pmatrix','(',')','Parentesi tonde'],['bmatrix','[',']','Parentesi quadre'],['vmatrix','|','|','Dritte, determinante'],['matrix','','','Senza parentesi']];
 function parentesi(n){const M=cur._mathfield.model,E=M.parentEnvironment;if(!E)return;const p=[...cur.selection.ranges[0]];cur.executeCommand(['setEnvironment',n]);cur.selection={ranges:[p]};store();shown='';strip();show()}
 function strip(){strip0();matTasto()}
 function strip0(){
   $('paste2').classList.toggle('no',!clip);
   shown=buf!==null||tab?'':kind();const kd=shown;
-  if(kd==='-'&&buf===null&&!tab&&!sp){const s=$('strip');if(nasFerma()&&s.firstChild)return;stopStrip();dock.dataset.s='fermo';$('tabs').hidden=true;$('sym').style.fontWeight='';s.textContent='';s.hidden=false;shownItems=null;sel=-1;s.append(NAS);if(!nasN){nasPiu(14);setTimeout(nasRiposo,900)}s.scrollLeft=0;return}
+  if(kd==='-'&&buf===null&&!tab&&!sp){const s=$('strip');if(nasFerma()&&s.firstChild)return;stopStrip();dock.dataset.s='fermo';$('tabs').hidden=true;$('sym').style.fontWeight='';s.textContent='';s.hidden=false;shownItems=null;sel=-1;s.append(NAS);stopStrip.inizio();if(!nasN){nasPiu(14);setTimeout(nasRiposo,500)}return}
   stopStrip();shownItems=null;
   const s=$('strip');s.textContent='';$('tabs').hidden=!tab;$('sym').style.fontWeight=tab?700:'';dock.dataset.s=buf!==null?'cmd':tab?'sym':sp?'img':/[se]/.test(kd)?'env':'';
   let items=null;
@@ -3705,20 +3747,21 @@ function strip0(){
   if(tab&&buf===null)[...$('tabs').children].forEach(b=>b.classList.toggle('on',b.textContent===tab));
   if(items){s.hidden=false;s.scrollLeft=0;
     if(!items.length){const p=document.createElement('span');p.className='none';p.textContent='Nessun comando con questo nome';s.append(p)}
+    else if(!tab||buf!==null||!side.matches){LIS.textContent='';s.append(LIS);stopStrip.inizio()}
     shownItems=items;shownN=0;moreItems(Math.max(16,sel+8));
   }else if(sp){s.hidden=false;
     for(const[t,fn]of[...(get(sp)?.d?[['Modifica',()=>dOpen(sp)]]:[['Ritaglia',cropOpen],['Copia',picCopy]]),['Duplica',picDup],['Elimina',picDel]]){const b=document.createElement('b-t');b.className='cmd';b.style.cssText='height:44px;font-size:15px;flex:1';b.textContent=t;b.addEventListener('click',e=>{e.stopPropagation();fn()});s.append(b)}
   }else if(kd==='s'){s.hidden=false;
     for(const[t,fn]of [['Copia',()=>copySel()],['Taglia',()=>copySel(true)],['Tutto',allSel],['Elimina',()=>{back();strip()}]]){const b=document.createElement('b-t');b.className='cmd';b.style.cssText='height:44px;font-size:15px;flex:1 0 auto;padding:4px 9px;min-width:0';b.textContent=t;b.addEventListener('click',e=>{e.stopPropagation();fn()});s.append(b)}
-  }else if(inEnv()){s.hidden=false;envBtns();const q=document.createElement('i');q.className='sep';s.append(q);s.scrollLeft=0;shownItems=FERMI;shownN=0;moreItems(12)
+  }else if(inEnv()){s.hidden=false;LIS.textContent='';s.append(LIS);envBtns();const q=document.createElement('i');q.className='sep';LIS.append(q);stopStrip.inizio();shownItems=FERMI;shownN=0;moreItems(12)
   }else s.hidden=true;
   function envBtns(){const E=cur._mathfield.model.parentEnvironment,nome=(E?.environmentName||'').replace('*','');
     /* la forma delle parentesi si sceglie qui: tonde, quadre, dritte (determinante) o nessuna */
-    if(PAR.some(p=>p[0]===nome)){for(const[n,a,z,t]of PAR){const b=document.createElement('b-t');b.className='cmd par'+(n===nome?' on':'');b.dataset.par=n;b.setAttribute('aria-label',t);b.innerHTML=`<i>${a}</i><u></u><i>${z}</i>`;s.append(b)}const q=document.createElement('i');q.className='sep';s.append(q)}
-    for(const[t,meno,piu]of[['righe','removeRow','addRowAfter'],['col','removeColumn','addColumnAfter']]){const g=document.createElement('span');g.className='rc';for(const[v,c]of[['−',meno],[t],['+',piu]]){const b=document.createElement(c?'b-t':'small');if(c){b.className='cmd';b.dataset.x=c;b.setAttribute('aria-label',(v==='+'?'Aggiungi ':'Togli ')+(t==='col'?'colonna':'riga'))}b.textContent=v;g.append(b)}s.append(g)}}
+    if(PAR.some(p=>p[0]===nome)){for(const[n,a,z,t]of PAR){const b=document.createElement('b-t');b.className='cmd par'+(n===nome?' on':'');b.dataset.par=n;b.setAttribute('aria-label',t);b.innerHTML=`<i>${a}</i><u></u><i>${z}</i>`;LIS.append(b)}const q=document.createElement('i');q.className='sep';LIS.append(q)}
+    for(const[t,meno,piu]of[['righe','removeRow','addRowAfter'],['col','removeColumn','addColumnAfter']]){const g=document.createElement('span');g.className='rc';for(const[v,c]of[['−',meno],[t],['+',piu]]){const b=document.createElement(c?'b-t':'small');if(c){b.className='cmd';b.dataset.x=c;b.setAttribute('aria-label',(v==='+'?'Aggiungi ':'Togli ')+(t==='col'?'colonna':'riga'))}b.textContent=v;g.append(b)}LIS.append(g)}}
 }
 function insert(n){
-  let f=need();if(isM(f))f._mathfield.model.mode='math';const t=C.get(n);buf=null;$('chip').hidden=true;count(n);
+  let f=need();if(isM(f)){f._mathfield.model.mode='math';fuoriCasa(f)}const t=C.get(n);f.tst=false;if(t[0]==='@'){close();count(n);return elenco(t[1])}buf=null;$('chip').hidden=true;count(n);
   if(!isM(f)){const old=f;f=add('m','',f);focus(f);if(!old.value&&fields().length>1){put(f,old.at);old.parentNode.remove()}}
   else if(t==='!'){if(lab)return;f=add('m','',f);focus(f)}
   if(t==='\\text{ }')f.tx=1; /* la prossima parola è testo; con le graffe, tutto fino alla graffa chiusa */
@@ -3729,7 +3772,7 @@ function insert(n){
     const body=picked&&!/^\\placeholder/.test(picked)?picked:P;
     f.insert(t.replace(/\\#|#/g,x=>x==='\\#'?x:body).replace(/\?/g,()=>P),{format:'latex',insertionMode:'replaceSelection',selectionMode:t.includes('?')||(/(^|[^\\])#/.test(t)&&body===P)?'placeholder':'after',focus:true});
   }
-  matV=/\\begin\{/.test(t);store();strip();$('strip').scrollLeft=0;show();
+  if(/^text(bf|it)$/.test(n))f.tst=true;matV=/\\begin\{/.test(t);store();strip();if(!nasFerma())stopStrip.inizio();show();
 }
 let sr=0;
 const show=()=>{sr||=requestAnimationFrame(()=>{sr=0;reveal()})};
@@ -3762,8 +3805,47 @@ function feed(ch){
   return false;
 }
 function back(){if(sp)return picDel();if(msel)return delRows();if(buf!==null){if(buf){buf=buf.slice(0,-1);upd()}else close();return}
+  if(voce(cur)&&!lab&&(!cur.value||isM(cur)&&cur.selectionIsCollapsed&&!cur.position))return rientra(cur);
   if(!cur.value){remove();return}if(chiudiIndice())return;
-  if(isM(cur)){cur.executeCommand('deleteBackward');const M=cur._mathfield.model,t=M.at(cur.position);if(t?.type==='first'&&!t.rightSibling&&t.parent?.type==='array'&&/matrix|cases/.test(t.parent.environmentName||'')){cur.insert(P,{format:'latex',selectionMode:'after'});holeAt(cur)}}else{const a=cur.selectionStart,b=cur.selectionEnd;cur.setRangeText('',a===b?Math.max(0,a-1):a,b,'end');grow(cur)}store()}
+  if(isM(cur))indietro(cur);else{const a=cur.selectionStart,b=cur.selectionEnd;cur.setRangeText('',a===b?Math.max(0,a-1):a,b,'end');grow(cur)}store()}
+/* CANCELLA, uguale per tutti i comandi. Dentro una casella toglie una cosa alla volta; svuotata, si rivede il quadratino; un altro colpo:
+   se il comando è tutto vuoto sparisce; se ci sono altre caselle piene si torna a quella prima; dalla prima, resta il contenuto senza il comando. Mai fermo */
+const primoDi=t=>{while(t.type!=='first'&&t.leftSibling)t=t.leftSibling;return t},boxVuota=F=>{for(let t=F.rightSibling;t;t=t.rightSibling)if(t.type!=='placeholder')return false;return true};
+const soloSegno=F=>{for(let t=F.rightSibling;t;t=t.rightSibling)if(t.type!=='placeholder'&&t.type!=='mrel')return false;return F.parent.type==='array'};
+const apice=b=>b==='superscript'||b==='subscript',ORNATI=/^(\\frown|\\smile|\\sim)$/;
+function buco(f){f.insert(P,{format:'latex',selectionMode:'after'});holeAt(f)}
+const togliAtomo=(f,Q)=>{const M=f._mathfield.model,i=M.offsetOf(Q.leftSibling);f.selection={ranges:[[i,M.offsetOf(Q)]]};f.executeCommand('deleteBackward');dopoCanc(f)};
+/* caselle di un comando, nell'ordine in cui le attraversa il cursore */
+function caselle(M,Q){const o=[],a=M.offsetOf(Q.leftSibling),b=M.offsetOf(Q);for(let i=a+1;i<b;i++){const t=M.at(i);if(t.type==='first'&&t.parent===Q)o.push(t)}return o}
+const fineBox=(f,F)=>{let t=F;while(t.rightSibling)t=t.rightSibling;f.position=f._mathfield.model.offsetOf(t);holeAt(f)};
+/* una casella rimasta senza niente mostra di nuovo il suo quadratino */
+function dopoCanc(f){const M=f._mathfield.model;if(!f.selectionIsCollapsed)return;const F=primoDi(M.at(f.position)),Q=F.parent;if(Q?.parent&&!F.rightSibling&&!apice(String(F.parentBranch)))buco(f)}
+function indietro(f){const M=f._mathfield.model,q=f.selection.ranges[0],a=Math.min(...q),b=Math.max(...q),h=M.at(b);
+  if(a===b||b-a===1&&h.type==='placeholder'){const F=primoDi(h),Q=F.parent;if(Q?.parent){if(boxVuota(F))return svuota(f,Q,F);
+      if(a===b&&h===F){const v=f.value,p=f.position;f.executeCommand('deleteBackward');if(f.value===v&&f.position===p){const B=caselle(M,Q),i=B.indexOf(F);if(i>0)fineBox(f,B[i-1]);else scarta(f,Q)}return dopoCanc(f)}}}
+  const v=f.value,p=f.position;f.executeCommand('deleteBackward');dopoCanc(f);if(f.value===v&&f.position===p&&a===b&&p>0)f.position=p-1}
+/* via il comando, resta quello che c'è scritto dentro */
+function scarta(f,Q){const M=f._mathfield.model,L=Q.leftSibling,k=[];if(Q.type==='array'){f.position=M.offsetOf(L);return}
+  for(const F of caselle(M,Q)){const o=[];for(let t=F.rightSibling;t;t=t.rightSibling)if(t.type!=='placeholder')o.push(t);for(const t of o){t.parent.removeChild(t);k.push(t)}}
+  Q.parent.addChildrenAfter(k,Q);Q.parent.removeChild(Q);M._position=M._anchor=0;tocca(f);f.position=M.offsetOf(L)}
+function svuota(f,Q,F){const M=f._mathfield.model,b=String(F.parentBranch);
+  if(apice(b)){const altro=b==='superscript'?'subscript':'superscript',A=Q.branch(altro);
+    if(Q.type==='subsup'&&!(A&&A.some(t=>t.type!=='first'&&t.type!=='placeholder')))return togliAtomo(f,Q);
+    Q.removeBranch(b);M._position=M._anchor=0;tocca(f);f.position=M.offsetOf(Q);return}
+  const B=caselle(M,Q).filter(x=>!apice(String(x.parentBranch))),pieno=x=>!boxVuota(x)&&!soloSegno(x)&&!(x.rightSibling&&!x.rightSibling.rightSibling&&ORNATI.test(x.rightSibling.command||'')),i=B.indexOf(F);
+  if(!B.some(x=>x!==F&&pieno(x)))return togliAtomo(f,Q);
+  if(i>0)return fineBox(f,B[i-1]);
+  scarta(f,Q)}
+/* RIQUADRI INVISIBILI. {…} non si vede, ma ferma la selezione e tiene prigioniero il cursore: esiste solo finché ci scrivi dentro un \\mathcal o simili (f.casa).
+   Appena il cursore ne esce il contenuto resta nella riga, ogni lettera col suo carattere */
+const daSciogliere=t=>{if(t.type!=='group'||!t.parent)return false;const k=(t.body||[]).filter(x=>x.type!=='first');return!(k.length===1&&/^(mpunct|mbin|mrel|mopen|mclose)$/.test(k[0].type))};
+const inCasa=f=>{const c=f.casa;if(!c)return false;let t=f._mathfield.model.at(f.position)?.parent;while(t&&t!==c)t=t.parent;return!!t&&!!c.parent};
+function sciogli(f,tutto){if(!f?._mathfield||!isM(f))return;const M=f._mathfield.model,c=!tutto&&inCasa(f)?f.casa:null;if(!c)f.casa=null;let L=[];for(let i=0;i<=M.lastOffset;i++){const t=M.at(i);if(t!==c&&daSciogliere(t))L.push(t)}
+  if(!L.length)return;let a=M.at(M._anchor),p=M.at(M._position);
+  for(const g of L){const l=g.leftSibling,F=g.body?.[0],k=g.removeBranch('body'),fuori=t=>t===g?k.at(-1)||l:t===F?l:t;g.parent.addChildrenAfter(k,g);g.parent.removeChild(g);a=fuori(a);p=fuori(p)}
+  M._position=Math.max(0,M.offsetOf(p));M._anchor=Math.max(0,M.offsetOf(a));f._mathfield.dirty=true;f.vv=true}
+/* esce dal riquadro in cui si sta scrivendo */
+function fuoriCasa(f){if(isM(f)&&inCasa(f)){f.position=f._mathfield.model.offsetOf(f.casa);sciogli(f,true);return true}return false}
 /* RIGHE E COLONNE. La libreria aggiunge righe con caselle mancanti: qui la matrice si rilegge, si modifica e si riscrive intera, ogni casella sempre al suo posto */
 const FAMMAT=/^(p|b|B|v|V|small)?matrix\*?$/;
 const cellaDi=(M,E)=>{let a=M.at(Math.max(...cur.selection.ranges[0]));while(a&&a.parent!==E)a=a.parent;return Array.isArray(a?.parentBranch)?[...a.parentBranch]:[0,0]};
@@ -3789,7 +3871,7 @@ function matInvio(){const M=cur._mathfield.model,E=M.parentEnvironment;let a=M.a
   if(b[0]<R.length-1)vaiCella(E,b[0]+1,0)
   else if(R.length>1&&R[b[0]].every(vuota)){const i=M.offsetOf(E.leftSibling);matMod('removeRow');cur.position=M.offsetOf(M.at(i).rightSibling)}
   else matMod('addRowAfter',true);store();state();show()}
-function enter(){if(isM(cur)){chiudi(cur,true);if(cur.vv){cur.vv=false;tocca(cur)}}if(lab)return labOk();if(inEnv()){matInvio();return}const f=add('m','',cur);focus(f);store();show()}
+function enter(){if(isM(cur)){chiudi(cur,true);if(cur.vv){cur.vv=false;tocca(cur)}}if(lab)return labOk();if(inEnv()){matInvio();return}const l=voce(cur);if(l&&!cur.value)return rientra(cur);const o=cur,f=add('m','',cur);if(l)put(f,[o.at[0]||0,0,l.toLowerCase()]);focus(f);store();show()}
 function type(ch){ /* carattere fuori dai comandi */
   matV=false;
   curs=false;if(msel&&ch!=='\n')delRows();setM(null);anc=null;
@@ -3820,7 +3902,7 @@ function onKey(e){
   if(buf===null&&isM(cur)&&(k==='ArrowLeft'||k==='ArrowRight')&&!e.shiftKey&&!e.altKey&&!e.metaKey&&!e.ctrlKey){stop(e);$(k==='ArrowLeft'?'left':'right').onclick({detail:0});return}
   if(k==='Escape'&&buf!==null){stop(e);return close()}
   if(buf!==null&&(k==='Tab'||k==='ArrowRight'||k==='ArrowDown'||k==='ArrowLeft'||k==='ArrowUp')){stop(e);
-    if(k==='Tab')return feed('\n');if(list.length){sel=(sel+(/Right|Down/.test(k)?1:list.length-1))%list.length;strip();$('strip').children[sel].scrollIntoView({block:'nearest',inline:'nearest'})}return}
+    if(k==='Tab')return feed('\n');if(list.length){sel=(sel+(/Right|Down/.test(k)?1:list.length-1))%list.length;strip();stopStrip.mostra($('strip').querySelector('.cmd.on'))}return}
   if(k.length===1){
     if(buf!==null||k==='\\'){stop(e);if(!feed(k))type(k);return}
     if(isM(cur)){stop(e);type(k)}
@@ -3966,7 +4048,8 @@ function chiudi(f){if(!f||!isM(f)||f.tx||!f.selectionIsCollapsed)return;const o=
 /* la casella contiene parole? allora lo spazio le stacca invece di uscire */
 const conParole=t=>{let s='';while(t&&t.type!=='first'){if(isT(t))return true;s=(lettera(t)?car(t):' ')+s;t=t.leftSibling}return s.split(' ').some(parola)};
 /* una frase può andare a capo qui? solo accanto a una parola, mai dentro una formula */
-const acapo=t=>{const run=d=>{let x=t[d],s='';while(x&&(spz(x)||/^[.,;:!?]$/.test(x.value||'')))x=x[d];while(x&&lettera(x)){s=d==='leftSibling'?car(x)+s:s+car(x);x=x[d]}return s.length>2&&!NOPAR.has(s.toLowerCase())||DUE.has(s.toLowerCase())};return run('leftSibling')||run('rightSibling')};
+const grassa=t=>t.type==='mord'&&/^[a-zA-Z]$/.test(t.value||'')&&/^math(bf|it|rm|sf)$/.test(fonte(t.style));
+const acapo=t=>{const run=d=>{let x=t[d],s='';while(x&&(spz(x)||/^[.,;:!?]$/.test(x.value||'')))x=x[d];while(x&&(lettera(x)||grassa(x))){s=d==='leftSibling'?car(x)+s:s+car(x);x=x[d]}return s.length>2&&!NOPAR.has(s.toLowerCase())||DUE.has(s.toLowerCase())};return run('leftSibling')||run('rightSibling')};
 const met=(f,c)=>{const M=f._mathfield.model;M.mode='text';f.executeCommand(['typedText',c,{simulateKeystroke:false}])},mat=(f,c)=>{const M=f._mathfield.model;M.mode='math';
   /* il segno < sulle tastiere europee sta sul tasto della backslash: MathLive lo scambierebbe per quella */
   if(c==='~'||c==='•'){f.insert(c==='~'?'\\sim ':'\\bullet ',{format:'latex',insertionMode:'replaceSelection',selectionMode:'after'});return}
@@ -3980,14 +4063,18 @@ function esci(f){const M=f._mathfield.model,P=M.at(f.position)?.parent;if(P?.typ
 /* \\mathcal e simili: una casella vera (un gruppo); tutto quello che ci scrivi dentro, anche una parola, prende quel carattere */
 const FONTI={calligraphic:'mathcal','double-struck':'mathbb',script:'mathscr',fraktur:'mathfrak','sans-serif':'mathsf',up:'mathrm',bold:'mathbf',italic:'mathit'};
 const fonte=y=>y&&(FONTI[y.variant]||FONTI[y.variantStyle])||'';
-function carattere(M){const a=M.at(M.position),P=a?.parent;if(!P?.parent||P.type!=='group')return'';if(P._car)return P._car;
-  for(const t of P.body||[]){const c=t.type!=='first'&&fonte(t.style);if(c)return P._car=c}return''}
+function carattere(M){const a=M.at(M.position),P=a?.parent;if(P?.type==='group'&&P._car)return P._car;
+  /* in mezzo a una parola già in quel carattere, le lettere nuove lo prendono; in fondo no: lì si è fuori dal comando */
+  const c=a&&a.type!=='first'&&fonte(a.style),d=a?.rightSibling;return c&&d&&d.type!=='placeholder'&&fonte(d.style)===c?c:''}
+const PAROLE=/^math(bf|it|rm|sf)$/;
 function scrivi(f,ch){
   const M=f._mathfield.model;
+  /* un segno, una parentesi, un esponente non fanno parte del carattere scelto: si esce da soli dal riquadro */
+  if(f.casa&&!/^[a-zA-Z0-9 ]$/.test(ch)&&!ACC[ch]&&!(PAROLE.test(f.casa._car)&&/^['\u2019.,;:!?()\-]$/.test(ch)))fuoriCasa(f);
   if(/^[a-zA-Z0-9]$/.test(ch)||ACC[ch]){
     /* prima lettera nella casella ancora vuota: nasce il gruppo, col cursore dentro */
     const q=f.selection.ranges[0],h=f.selectionIsCollapsed||Math.abs(q[1]-q[0])===1?M.at(Math.max(...q)):null,v=h?.type==='placeholder'?fonte(h.style):'';
-    if(v){if(f.selectionIsCollapsed)f.selection={ranges:[[f.position-1,f.position]]};f.insert('{\\'+v+'{'+(ACC[ch]||ch)+'}}',{format:'latex',insertionMode:'replaceSelection',selectionMode:'after'});if(M.at(f.position)?.type==='group'){M.at(f.position)._car=v;f.position=f.position-1}return}
+    if(v){if(f.selectionIsCollapsed)f.selection={ranges:[[f.position-1,f.position]]};f.insert('{\\'+v+'{'+(ACC[ch]||ch)+'}}',{format:'latex',insertionMode:'replaceSelection',selectionMode:'after'});if(M.at(f.position)?.type==='group'){f.casa=M.at(f.position);f.casa._car=v;f.casa._testo=!!f.tst;f.position=f.position-1}return}
     const c=carattere(M);if(c){f.insert('\\'+c+'{'+(ACC[ch]||ch)+'}',{format:'latex',insertionMode:'replaceSelection',selectionMode:'after'});return}}
   if(f.tx===1&&ch===' '){f.tx=false;return met(f,' ')}
   if(f.tx){if(!/[=+^_<>]/.test(ch))return met(f,ch);f.tx=false}
@@ -3996,10 +4083,10 @@ function scrivi(f,ch){
     if(!ACC[ch])return met(f,ch);f.insert(ACC[ch],{format:'latex',insertionMode:'replaceSelection',selectionMode:'after'});return}
   if(ch===' '){
     chiudi(f);const at=M.at(f.position),P=at?.parent;
-    if(P&&P.parent){const br=String(at.parentBranch),has=conParole(at);
+    if(P&&P.parent){const br=String(at.parentBranch),has=conParole(at)||P===f.casa&&PAROLE.test(P._car)&&(P._testo||(P.body||[]).length>2);
       if((br==='superscript'||br==='subscript'||at.type==='first')&&!graffe)return esci(f);
       if(graffe)return met(f,' ');
-      if(spz(at)){f.executeCommand('deleteBackward');return esci(f)}
+      if(spz(at)){const p=P===f.casa&&PAROLE.test(P._car);f.executeCommand('deleteBackward');esci(f);if(p){sciogli(f,true);met(f,' ')}return}
       if(!has)return esci(f)}
     return met(f,' ')}
   if(ch==="'"||ch==='\u2019'){
@@ -4208,7 +4295,7 @@ function tpSel(on){tp.sel=on;dock.classList.toggle('sel',on);tp.liv=null;
   e.stopImmediatePropagation();muto=performance.now();if(muto-ult<180)return;ult=muto;tpSel(!tp.sel);tic()},true);
 dock.addEventListener('click',e=>{if(performance.now()-muto<600){e.stopImmediatePropagation();e.preventDefault()}},true)}
 function tpStart(){
-  clearTimeout(tp.t);balOff(tp.id);tic();need();ritira(tp);pronta(cur);close();if(tab){tab=null;strip()}try{$('keys').setPointerCapture(tp.id)}catch{}
+  clearTimeout(tp.t);balOff(tp.id);tic();need();ritira(tp);if(isM(cur))sciogli(cur,true);pronta(cur);close();if(tab){tab=null;strip()}try{$('keys').setPointerCapture(tp.id)}catch{}
   const go=false;tp.pre=(msel||selText())&&anc?.f.isConnected&&hd?.f.isConnected?{anc,hd}:null; /* selezione già presente: si può riprendere */
   cancelAnimationFrame(scA);liscio=0;reveal(); /* si parte sempre dal cursore vero, in vista */
   tp.on=true;tp.arr=performance.now();tp.map=new Map();tp.f=go?hd.f:cur;tp.p=go?hd.p:headOf(cur);{const m=map(tp.f);if(!m.some(o=>o.p===tp.p)&&m.some(o=>o.p===tp.p+1))tp.p++}tp.f0=tp.f;tp.p0=tp.p;tp.X=tp.x;tp.Y=tp.y;tp.T=performance.now();
@@ -4337,7 +4424,7 @@ function insets(){
   const c=getComputedStyle(e),n=k=>parseFloat(c[k])||0;let t=n('paddingTop'),rr=n('paddingRight'),b=n('paddingBottom'),l=n('paddingLeft');e.remove();
   const land=innerWidth>innerHeight,A=Math.max(screen.width,screen.height),Z=Math.min(screen.width,screen.height);
   if(navigator.standalone!==true&&touch&&innerHeight>=(land?Z:A)-4&&A<1000&&0){t=Math.max(t,land?76:93);if(land){l=Math.max(l,47);rr=Math.max(rr,47)}b=Math.max(b,land?16:28)}
-  if(navigator.standalone===true&&t>20&&!land)t+=14;TOP=t;$('app').classList.toggle('basso',true);const S=document.documentElement.style;S.setProperty('--top',t+'px');S.setProperty('--sl',l+'px');S.setProperty('--sr',rr+'px');S.setProperty('--sb',b+'px')}
+  window.__ins=t;if(navigator.standalone===true&&!land)t=(t>20?t:0)+32;TOP=t;$('app').classList.toggle('basso',true);const S=document.documentElement.style;S.setProperty('--top',t+'px');S.setProperty('--sl',l+'px');S.setProperty('--sr',rr+'px');S.setProperty('--sb',b+'px')}
 /* nasconde tastiera e barra: resta solo il foglio */
 function viewAll(){
   close();unpick();setM(null);curs=false;tab=null;menu(false);cur?.blur();document.activeElement?.blur?.();
@@ -4352,7 +4439,7 @@ $('view').onclick=viewAll;
 
 /* tiene la barra attaccata sopra la tastiera */
 const vv=window.visualViewport;let H0=innerHeight,W0=innerWidth,blind=false,wt=0;
-const manca=()=>{const d=screen.height-innerHeight;return navigator.standalone===true&&innerWidth<innerHeight&&TOP>20&&d>20&&d<75&&!((vv?.height??innerHeight)<innerHeight-2)?d:0},visible=()=>Math.min(vv?.height??innerHeight,innerHeight)+manca();
+const manca=()=>{const d=screen.height-innerHeight;return navigator.standalone===true&&innerWidth<innerHeight&&(window.__ins||0)>20&&d>20&&d<75&&!((vv?.height??innerHeight)<innerHeight-2)?d:0},visible=()=>Math.min(vv?.height??innerHeight,innerHeight)+manca();
 function fit(){
   insets();
   if(innerWidth!==W0){W0=innerWidth;H0=innerHeight}H0=Math.max(H0,innerHeight);
@@ -4415,7 +4502,7 @@ function caretTo(f,X,Y){f.tx=false;const R=f.getBoundingClientRect(),x=X-R.left+
   if(!b)return;if(isM(f)){f.position=b.p;holeAt(f)}else f.setSelectionRange(b.p,b.p);return b.p}
 function blank(X,Y){ /* toccando il vuoto si scrive a sinistra, nella prima riga libera; sotto un'immagine o un disegno solo se si tocca più in basso */
   const l=rows();let f=l.at(-1);const kd='m',S=SH.getBoundingClientRect();
-  if(f.value)f=add(kd,'',f);else put(f,null);
+  if(f.value||voce(f))f=add(kd,'',f);else put(f,null);
   const R=f.parentNode.getBoundingClientRect();let y=0;const T=(R.top-S.top)/Z,B=(Y-S.top)/Z;for(const q of pics){const e=q.y+hOf(q);if(e>T&&e<B)y=Math.max(y,Math.round(e-T+8))}
   put(f,[0,y]);focus(f);if(isM(f))f.position=0;store()}
 /* con la tastiera dell'app il tocco si riconosce qui, quando il dito si alza: il clic di Safari arriva dopo, e a volte all'elemento sbagliato */
@@ -4438,15 +4525,24 @@ const tocco=(e=>{const t=e.target;if(lab||!D.contains(t)||t.closest?.('.pic,#vox
   else if(!isM(to)&&finger)setTimeout(()=>{if(cur===to&&!own&&!tp&&to.selectionStart===to.selectionEnd&&to.selectionEnd!==p&&performance.now()-tq<400)to.setSelectionRange(p,p)},50);
   state();strip();show()})}
 
+/* TEMA: automatico (segue il telefono), chiaro o scuro. Se la pagina che ospita l'app ne impone uno, "automatico" torna a quello */
+{const D0=document.documentElement,N=['automatico','chiaro','scuro'],K=[null,'light','dark'];let t=load('fm-tema',0),ospite=D0.dataset.theme||null,mio=undefined;if(!K[t])t=0;
+  const metti=()=>{const v=K[t]??ospite;mio=v;if(v)D0.dataset.theme=v;else delete D0.dataset.theme;$('tema').textContent='Tema: '+N[t];
+    document.querySelectorAll('meta[name=theme-color]').forEach(m=>{m.dataset.o??=m.content;m.content=K[t]==='light'?'#ffffff':K[t]==='dark'?'#1a1a1b':m.dataset.o})};
+  new MutationObserver(()=>{const v=D0.dataset.theme||null;if(v===(mio??null))return;ospite=v;if(t)metti()}).observe(D0,{attributes:true,attributeFilter:['data-theme']});
+  $('tema').onclick=e=>{e?.stopPropagation?.();t=(t+1)%3;save('fm-tema',t);metti()};metti()}
 /* esporta */
 let mt=0;function say(t,act,fn){const m=$('msg');m.textContent=t;if(act){const b=document.createElement('b-t');b.textContent=act;b.onclick=()=>{fn();m.hidden=true};m.append(b)}m.hidden=false;clearTimeout(mt);mt=setTimeout(()=>m.hidden=true,act?6000:2200)}
 const esc=s=>s.replace(/[\\{}$&#%_^~]/g,c=>({'\\':'\\textbackslash{}','^':'\\textasciicircum{}','~':'\\textasciitilde{}'})[c]||'\\'+c);
 /* una riga con parole esce come testo con $formule$ in mezzo */
 const misto=v=>{const o=[];let i=0,m='',txt=false;while(i<v.length){if(v.startsWith('\\text{',i)&&!m.replace(/\\[{}]/g,'').split('').reduce((n,c)=>n+(c==='{')-(c==='}'),0)&&(m.match(/\\begin\{/g)||[]).length===(m.match(/\\end\{/g)||[]).length&&(m.match(/\\left(?![a-z])/g)||[]).length===(m.match(/\\right(?![a-z])/g)||[]).length){let j=i+6,d=1;while(j<v.length&&d){const c=v[j];if(c==='\\')j++;else if(c==='{')d++;else if(c==='}')d--;j++}if(m.trim())o.push('$'+m.trim()+'$');m='';const t=v.slice(i+6,j-1);if(/\S/.test(t))txt=true;o.push(t);i=j}else{m+=v[i++];if(m.endsWith('\\')&&i<v.length)m+=v[i++]}}if(m.trim())o.push('$'+m.trim()+'$');return txt?o.join('').trim():null};
 const pul=v=>OUT(v).replace(/\\placeholder(\[[^\]]*\])?\{\}/g,'{}');
-const partsTex=l=>l.filter(x=>x[1].trim()).map(([k,v])=>k==='m'?misto(pul(v))??'\\[\n'+OUT(v).replace(/\\text\{( +)\}/g,(q,t)=>'\\ '.repeat(t.length)).replace(/\\placeholder(\[[^\]]*\])?\{\}/g,'{}')+'\n\\]':esc(v)).join('\n\n');
-const latex=()=>partsTex(rows().map(f=>[isM(f)?'m':'t',isM(f)?f.getValue('latex'):f.value]));
-window.__latex=latex;window.__t={press:c=>press(c),fill:v=>fill(v),rows,focus:()=>focus(cur),cur:()=>cur,back:()=>back()};
+const rigaTex=(k,v,voce)=>k==='m'?misto(pul(v))??(voce?'$'+pul(v).replace(/\\text\{( +)\}/g,(q,t)=>'\\ '.repeat(t.length))+'$':'\\[\n'+OUT(v).replace(/\\text\{( +)\}/g,(q,t)=>'\\ '.repeat(t.length)).replace(/\\placeholder(\[[^\]]*\])?\{\}/g,'{}')+'\n\\]'):esc(v);
+function partsTex(l){const o=[];let q=[];const liv=n=>{while(q.length>n){q.pop();o.push('  '.repeat(q.length)+'\\end{itemize}')}while(q.length<n){o.push('  '.repeat(q.length)+'\\begin{itemize}');q.push(1)}};
+  for(const[k,v,li]of l){if(!v.trim())continue;if(li){liv(+li[1]);o.push('  '.repeat(q.length)+'\\item'+(li[0]==='b'?' ':li[0]==='c'?'[$\\square$] ':'[$\\blacksquare$] ')+rigaTex(k,v,true))}else{const era=q.length;liv(0);o.push(...(o.length?['']:[]),rigaTex(k,v))}}
+  liv(0);return o.join('\n')}
+const latex=()=>partsTex(rows().map(f=>[isM(f)?'m':'t',isM(f)?f.getValue('latex'):f.value,voce(f)]));
+window.__latex=latex;window.__copia=()=>copySel();window.__incolla=()=>paste();window.__t={press:c=>press(c),fill:v=>fill(v),rows,focus:()=>focus(cur),cur:()=>cur,back:()=>back()};
 addEventListener('pagehide',()=>{flush();nube.subito()});document.addEventListener('visibilitychange',()=>{if(document.hidden){flush();nube.subito()}});
 $('copy').onclick=async()=>{const t=latex();if(!t)return say('Il foglio è vuoto');
   try{await navigator.clipboard.writeText(t);say(pics.length?'LaTeX copiato (senza immagini e disegni)':'LaTeX copiato')}catch{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();const ok=document.execCommand('copy');a.remove();say(ok?'LaTeX copiato':'Copia non riuscita')}};
